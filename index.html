@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MATERIAL REQUISITION — Manyara Afro Reggae</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#17181a;
+    --panel:#1e2022;
+    --panel-2:#242628;
+    --hair:#35383b;
+    --hair-lt:#44484c;
+    --text:#ece9e4;
+    --muted:#93979c;
+    --muted-2:#6b6f73;
+    --orange:#e2611e;
+    --orange-dim:#a8481a;
+    --yellow:#f0b429;
+    --green:#4c9a6a;
+    --red:#c4483a;
+    --blue:#4a7fb5;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 14px),
+      var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--orange);color:#111;}
+
+  .stencil{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.04em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ===== HEADER / MASTHEAD ===== */
+  header.masthead{
+    border-bottom:3px solid var(--orange);
+    background:
+      repeating-linear-gradient(-45deg, rgba(226,97,30,0.06) 0 10px, transparent 10px 20px),
+      var(--panel);
+    padding:18px 26px 16px;
+    display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;
+  }
+  .masthead-left{display:flex;align-items:center;gap:16px;}
+  .badge-mark{
+    width:52px;height:52px;flex:none;border:2px solid var(--orange);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:11px;line-height:1.05;text-align:center;color:var(--orange);
+    transform:rotate(-2deg);
+  }
+  h1.stencil{font-size:26px;font-weight:700;margin:0;color:var(--text);}
+  .subline{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:0.02em;}
+  .subline .div-tag{color:var(--orange);}
+
+  .role-toggle{display:flex;border:1px solid var(--hair-lt);border-radius:3px;overflow:hidden;}
+  .role-toggle button{
+    font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+    font-size:12.5px;padding:11px 18px;background:var(--panel-2);color:var(--muted);border:none;cursor:pointer;
+    transition:background .15s,color .15s;
+  }
+  .role-toggle button + button{border-left:1px solid var(--hair-lt);}
+  .role-toggle button.active{background:var(--orange);color:#161616;}
+  .role-toggle button:not(.active):hover{color:var(--text);background:#2a2c2f;}
+
+  /* ===== LOGIN GATE ===== */
+  .login-gate{
+    position:fixed;inset:0;background:rgba(10,10,10,0.94);display:flex;align-items:center;justify-content:center;
+    z-index:500;padding:20px;
+  }
+  .login-card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--hair-lt);border-radius:6px;padding:28px 26px 22px;}
+  .login-card h2{font-size:20px;margin:0 0 4px;}
+  .login-card .subline{margin:0 0 20px;}
+  .role-select{display:flex;border:1px solid var(--hair-lt);border-radius:3px;overflow:hidden;margin-bottom:16px;}
+  .role-select button{
+    flex:1;padding:10px 4px;background:var(--panel-2);color:var(--muted);border:none;cursor:pointer;
+    font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;
+  }
+  .role-select button+button{border-left:1px solid var(--hair-lt);}
+  .role-select button.active{background:var(--orange);color:#161616;}
+  .role-select button:not(.active):hover{color:var(--text);background:#2a2c2f;}
+  .login-error{color:var(--red);font-size:12px;margin-top:10px;min-height:14px;}
+
+  /* ===== IDENTITY BADGE (replaces free role toggle once signed in) ===== */
+  .identity-badge{display:none;align-items:center;gap:12px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);}
+  .identity-badge b{color:var(--text);}
+  .identity-badge .role-chip{
+    font-family:'Oswald',sans-serif;font-size:10.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;
+    padding:3px 8px;border-radius:2px;background:rgba(226,97,30,0.15);color:var(--orange);border:1px solid var(--orange-dim);
+  }
+  .identity-badge button{
+    background:transparent;border:1px solid var(--hair-lt);color:var(--muted);padding:7px 12px;border-radius:3px;
+    font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;
+  }
+  .identity-badge button:hover{color:var(--text);background:var(--panel-2);}
+
+  .sync-strip{
+    padding:7px 26px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted-2);
+    background:#141516;border-bottom:1px solid var(--hair);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  }
+  .sync-strip a{color:var(--orange-dim);cursor:pointer;text-decoration:underline;}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--muted-2);}
+  .dot.live{background:var(--green);}
+  .dot.local{background:var(--yellow);}
+
+  main{max-width:1320px;margin:0 auto;padding:26px;}
+
+  .section-label{
+    display:flex;align-items:center;gap:10px;margin:0 0 14px;
+  }
+  .section-label .num{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--orange);border:1px solid var(--orange-dim);
+    padding:2px 7px;border-radius:2px;
+  }
+  .section-label h2{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.05em;font-size:15px;font-weight:600;margin:0;color:var(--text);}
+  .section-label .rule{flex:1;height:1px;background:var(--hair);}
+
+  /* ===== LAYOUT ===== */
+  .grid{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start;}
+  @media (max-width:960px){.grid{grid-template-columns:1fr;}}
+
+  .panel{background:var(--panel);border:1px solid var(--hair);border-radius:4px;}
+  .panel-pad{padding:20px;}
+
+  /* ===== FORM ===== */
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+  .field input, .field select, .field textarea{
+    width:100%;background:#131415;border:1px solid var(--hair-lt);color:var(--text);border-radius:3px;
+    padding:10px 11px;font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;
+  }
+  .field textarea{resize:vertical;min-height:56px;}
+  .field input:focus, .field select:focus, .field textarea:focus{outline:none;border-color:var(--orange);}
+  .field-row{display:flex;gap:10px;}
+  .field-row .field{flex:1;}
+  .hint{font-size:11px;color:var(--muted-2);margin-top:5px;}
+
+  .mode-switch{display:flex;gap:0;margin-bottom:18px;border:1px solid var(--hair-lt);border-radius:3px;overflow:hidden;}
+  .mode-switch button{flex:1;padding:9px;background:var(--panel-2);color:var(--muted);border:none;cursor:pointer;
+    font-family:'Oswald',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;}
+  .mode-switch button.active{background:var(--yellow);color:#1a1500;}
+  .mode-switch button:not(.active):hover{background:#2a2c2f;color:var(--text);}
+
+  .catalog-card{
+    border:1px dashed var(--hair-lt);border-radius:3px;padding:12px;margin-top:2px;margin-bottom:16px;background:#141516;
+  }
+  .ck-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;}
+  .ck-key{color:var(--muted-2);font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;}
+  .ck-val{color:var(--text);text-align:right;max-width:64%;}
+  .ofci-chip{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:0.06em;
+    padding:1.5px 6px;border-radius:2px;background:rgba(240,180,41,0.15);color:var(--yellow);border:1px solid rgba(240,180,41,0.4);
+  }
+
+  .btn{
+    font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;font-size:13px;
+    padding:12px 18px;border-radius:3px;border:none;cursor:pointer;width:100%;
+    background:var(--orange);color:#161616;transition:background .15s,transform .05s;
+  }
+  .btn:hover{background:#f17330;}
+  .btn:active{transform:translateY(1px);}
+  .btn:disabled{background:var(--hair-lt);color:var(--muted-2);cursor:not-allowed;}
+  .btn-ghost{background:transparent;border:1px solid var(--hair-lt);color:var(--muted);}
+  .btn-ghost:hover{background:var(--panel-2);color:var(--text);}
+  .btn-small{width:auto;padding:7px 12px;font-size:11px;}
+
+  /* ===== TICKETS / QUEUE ===== */
+  .toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center;}
+  .toolbar input[type=text]{
+    background:#131415;border:1px solid var(--hair-lt);color:var(--text);border-radius:3px;padding:9px 11px;font-size:13px;flex:1;min-width:160px;
+  }
+  .toolbar select{background:#131415;border:1px solid var(--hair-lt);color:var(--text);border-radius:3px;padding:9px 11px;font-size:12.5px;}
+  .status-count{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);margin-left:auto;}
+
+  .ticket{
+    position:relative;background:var(--panel);border:1px solid var(--hair);border-radius:4px;margin-bottom:14px;
+    display:grid;grid-template-columns:1fr auto;overflow:hidden;
+  }
+  .ticket::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:6px;
+  }
+  .ticket.pending::before{background:var(--yellow);}
+  .ticket.approved::before{background:var(--blue);}
+  .ticket.received::before{background:var(--blue);}
+  .ticket.picking::before{background:var(--yellow);}
+  .ticket.ready::before{background:var(--orange);}
+  .ticket.partial::before{background:var(--orange);}
+  .ticket.released::before{background:var(--green);}
+  .ticket.delivered::before{background:var(--green);}
+  .ticket.installed::before{background:var(--green);}
+  .ticket.closed::before{background:var(--muted-2);}
+  .ticket.denied::before{background:var(--red);}
+
+  .ticket-body{padding:16px 18px 16px 22px;}
+  .ticket-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;}
+  .ticket-id{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--orange);}
+  .ticket-date{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted-2);}
+  .ticket-material{font-family:'Oswald',sans-serif;font-size:16.5px;font-weight:600;margin:0 0 2px;text-transform:none;letter-spacing:0.01em;}
+  .ticket-meta{font-size:12px;color:var(--muted);line-height:1.6;}
+  .ticket-meta b{color:var(--text);font-weight:500;}
+  .ticket-notes{margin-top:8px;font-size:12px;color:var(--muted);border-left:2px solid var(--hair-lt);padding-left:9px;}
+  .ticket-barcode{
+    width:64px;flex:none;background:repeating-linear-gradient(90deg, var(--muted-2) 0 2px, transparent 2px 5px, var(--muted-2) 5px 6px, transparent 6px 10px);
+    opacity:0.35;
+  }
+
+  .stamp{
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;
+    border:2px solid; border-radius:3px; padding:5px 10px; display:inline-block; transform:rotate(-4deg);
+    white-space:nowrap;
+  }
+  .stamp.pending{color:var(--yellow);border-color:var(--yellow);}
+  .stamp.approved{color:var(--blue);border-color:var(--blue);}
+  .stamp.received{color:var(--blue);border-color:var(--blue);}
+  .stamp.picking{color:var(--yellow);border-color:var(--yellow);}
+  .stamp.ready{color:var(--orange);border-color:var(--orange);}
+  .stamp.partial{color:var(--orange);border-color:var(--orange);}
+  .stamp.released{color:var(--green);border-color:var(--green);}
+  .stamp.delivered{color:var(--green);border-color:var(--green);}
+  .stamp.installed{color:var(--green);border-color:var(--green);}
+  .stamp.closed{color:var(--muted);border-color:var(--muted-2);}
+  .stamp.denied{color:var(--red);border-color:var(--red);}
+
+  .dispatch-panel{
+    border-top:1px dashed var(--hair-lt);padding:14px 18px 16px 22px;background:#191b1c;display:none;
+  }
+  .dispatch-panel.open{display:block;}
+  .dispatch-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px;}
+  @media (max-width:700px){.dispatch-grid{grid-template-columns:1fr;}}
+  .dispatch-actions{display:flex;gap:8px;justify-content:flex-end;}
+
+  .empty-state{
+    text-align:center;padding:50px 20px;color:var(--muted-2);border:1px dashed var(--hair-lt);border-radius:4px;
+  }
+  .empty-state .stencil{font-size:14px;color:var(--muted);margin-bottom:6px;}
+
+  footer{padding:22px 26px 40px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--muted-2);text-align:center;}
+
+  .toast{
+    position:fixed;bottom:22px;right:22px;background:var(--panel-2);border:1px solid var(--orange);color:var(--text);
+    padding:12px 18px;border-radius:4px;font-size:13px;font-family:'IBM Plex Sans',sans-serif;
+    transform:translateY(20px);opacity:0;pointer-events:none;transition:all .25s;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,0.4);
+  }
+  .toast.show{transform:translateY(0);opacity:1;}
+
+  .config-note{
+    font-size:11px;color:var(--muted-2);background:#141516;border:1px solid var(--hair);border-radius:3px;padding:10px 12px;margin-bottom:18px;line-height:1.5;
+  }
+  .config-note b{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-left">
+    <div class="badge-mark stencil">OFCI<br>WHSE</div>
+    <div>
+      <h1 class="stencil">Material Requisition</h1>
+      <div class="subline">MANYARA AFRO REGGAE &nbsp;/&nbsp; CHINA IMPORT OFCI PACKAGE &nbsp;·&nbsp; <span class="div-tag">OFCI MATERIAL SYSTEM</span></div>
+    </div>
+  </div>
+  <div class="identity-badge" id="identityBadge">
+    <span id="identityText"></span>
+    <span class="role-chip" id="identityRoleChip"></span>
+    <button id="logoutBtn" type="button">Log Out</button>
+  </div>
+</header>
+
+<!-- ============ LOGIN GATE ============ -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <h2 class="stencil">Sign In</h2>
+    <div class="subline">Manyara Afro Reggae — OFCI Material System</div>
+    <div class="role-select" id="loginRoleSelect">
+      <button type="button" class="active" data-role="gc">GC / Field</button>
+      <button type="button" data-role="or">Owner's Rep</button>
+      <button type="button" data-role="owner">Owner / Admin</button>
+      <button type="button" data-role="warehouse">Warehouse</button>
+    </div>
+    <div class="field">
+      <label for="loginName">Full Name</label>
+      <input type="text" id="loginName" placeholder="Full name" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="loginPassword">Access Code</label>
+      <input type="password" id="loginPassword" placeholder="Access code" autocomplete="off">
+    </div>
+    <button class="btn" id="loginSubmitBtn" type="button">Sign In</button>
+    <div class="login-error" id="loginError"></div>
+    <div class="hint" style="margin-top:12px;">Access codes are issued by the project administrator. Every sign-in is logged.</div>
+  </div>
+</div>
+
+<div class="sync-strip">
+  <span id="syncStatus"><span class="dot local"></span>Local device storage — not yet synced to Google Sheets</span>
+  <span><a id="configLink">configure live sync</a> &nbsp;·&nbsp; <a id="resetLocalLink">reset local cache</a></span>
+</div>
+
+<main>
+
+  <!-- ============ GC VIEW ============ -->
+  <div id="viewGc">
+    <div class="grid">
+
+      <!-- Request form -->
+      <div class="panel panel-pad">
+        <div class="section-label"><span class="num">01</span><h2>New Request</h2><span class="rule"></span></div>
+
+        <div class="mode-switch">
+          <button id="modeCatalogBtn" class="active">Warehouse Stock (OFCI)</button>
+          <button id="modeCustomBtn">GC-Sourced Order (OR Approval)</button>
+        </div>
+        <div class="hint" id="modeHint" style="margin:-6px 0 14px;">Pulls from material already staged in the OFCI warehouse — request routes straight to dispatch.</div>
+
+        <form id="requestForm">
+          <div id="catalogFields">
+            <div class="field">
+              <label for="taskCodeInput">OFCI ID / Material</label>
+              <input list="taskCodeList" id="taskCodeInput" placeholder="Type OFCI ID or material name…" autocomplete="off">
+              <datalist id="taskCodeList"></datalist>
+            </div>
+
+            <div id="catalogPreview" class="catalog-card" style="display:none;"></div>
+          </div>
+
+          <div id="customFields" style="display:none;">
+            <div class="field">
+              <label for="customMaterial">Proposed Material Name</label>
+              <input type="text" id="customMaterial" placeholder="e.g. Sealant, Reglet Cap Flashing…">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="customDivision">CSI Division</label>
+                <input type="text" id="customDivision" placeholder="09 Finishes">
+              </div>
+              <div class="field">
+                <label for="customTaskCode">OFCI ID (if known)</label>
+                <input type="text" id="customTaskCode" placeholder="GIP 0XX">
+              </div>
+            </div>
+            <div class="field">
+              <label for="customSpec">Full Specification / Notes</label>
+              <textarea id="customSpec" placeholder="Spec, standard, finish, size…"></textarea>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="qtyInput">Qty Requested</label>
+              <input type="number" id="qtyInput" min="0" step="any" placeholder="0">
+            </div>
+            <div class="field">
+              <label for="unitInput">Unit</label>
+              <input type="text" id="unitInput" placeholder="EA / LF / SF" readonly>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notesInput">Notes / Special Specs</label>
+            <textarea id="notesInput" placeholder="Location, deadline, staging notes…"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="requestedByInput">Requested By (GC)</label>
+            <input type="text" id="requestedByInput" placeholder="Full name">
+          </div>
+
+          <button type="submit" class="btn" id="submitBtn">Submit Requisition — Warehouse</button>
+        </form>
+      </div>
+
+      <!-- Request log -->
+      <div>
+        <div class="section-label"><span class="num">02</span><h2>My Requisition Log</h2><span class="rule"></span></div>
+        <div class="toolbar">
+          <input type="text" id="gcSearch" placeholder="Search material, OFCI ID…">
+          <select id="gcStatusFilter">
+            <option value="">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Received">Received</option>
+            <option value="Picking">Picking</option>
+            <option value="Ready for Release">Ready for Release</option>
+            <option value="Released">Released</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Installed">Installed</option>
+            <option value="Closed">Closed</option>
+            <option value="Denied">Denied</option>
+          </select>
+          <span class="status-count" id="gcCount"></span>
+        </div>
+        <div id="gcTicketList"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ APPROVAL VIEW (Owner's Rep / Owner) ============ -->
+  <div id="viewApproval" style="display:none;">
+    <div class="section-label"><span class="num">01</span><h2>Approval Queue — Pending Requests</h2><span class="rule"></span></div>
+    <div class="toolbar">
+      <input type="text" id="apSearch" placeholder="Search material, OFCI ID, requester…">
+      <span class="status-count" id="apCount"></span>
+    </div>
+    <div id="apTicketList"></div>
+
+    <div class="section-label" style="margin-top:36px;"><span class="num">02</span><h2>Full Register — Read Only</h2><span class="rule"></span></div>
+    <div class="toolbar">
+      <input type="text" id="apAllSearch" placeholder="Search all requests…">
+      <select id="apAllStatusFilter">
+        <option value="">All statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Approved">Approved</option>
+        <option value="Received">Received</option>
+        <option value="Picking">Picking</option>
+        <option value="Ready for Release">Ready for Release</option>
+        <option value="Released">Released</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Installed">Installed</option>
+        <option value="Closed">Closed</option>
+        <option value="Denied">Denied</option>
+      </select>
+      <span class="status-count" id="apAllCount"></span>
+    </div>
+    <div id="apAllTicketList"></div>
+  </div>
+
+  <!-- ============ WAREHOUSE VIEW ============ -->
+  <div id="viewWarehouse" style="display:none;">
+    <div class="section-label"><span class="num">01</span><h2>Receive Shipment (Stock Intake)</h2><span class="rule"></span></div>
+    <div class="hint" style="margin:-4px 0 12px;">
+      Owner-procured OFCI material arriving at the warehouse — separate from any GC request. This is the only other event (besides Release) that changes Qty Remaining.
+    </div>
+    <form id="receiveStockForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:22px;">
+      <div class="field" style="flex:2;min-width:220px;margin-bottom:0;">
+        <label>OFCI ID / Material</label>
+        <input type="text" id="receiveSkuInput" list="taskCodeList" placeholder="Search OFCI ID or material…" autocomplete="off">
+      </div>
+      <div class="field" style="flex:1;min-width:120px;margin-bottom:0;">
+        <label>Qty Received</label>
+        <input type="number" id="receiveQtyInput" min="0" step="any">
+      </div>
+      <button type="submit" class="btn" style="width:auto;padding:12px 20px;">Log Receipt</button>
+    </form>
+
+    <div class="section-label"><span class="num">02</span><h2>Pick / Pack / Release Queue</h2><span class="rule"></span></div>
+    <div class="toolbar">
+      <input type="text" id="whSearch" placeholder="Search material, OFCI ID, requester…">
+      <select id="whStatusFilter">
+        <option value="">Active pipeline (Approved → Delivered)</option>
+        <option value="Approved">Approved</option>
+        <option value="Received">Received</option>
+        <option value="Picking">Picking</option>
+        <option value="Ready for Release">Ready for Release</option>
+        <option value="Released">Released</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Installed">Installed</option>
+        <option value="Closed">Closed</option>
+        <option value="ALL">All (incl. closed / denied)</option>
+      </select>
+      <button class="btn btn-ghost btn-small" id="whExportBtn" style="width:auto;">Export All (TSV)</button>
+      <span class="status-count" id="whCount"></span>
+    </div>
+    <div id="whTicketList"></div>
+  </div>
+
+</main>
+
+
+<footer id="footerStatus">MANYARA AFRO REGGAE &nbsp;·&nbsp; CHINA IMPORT OFCI MATERIAL SYSTEM</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   CONFIG
+   Reads (live): Manyara Material (catalog), Procurement Requests,
+   and Custom Material Register are pulled straight from the
+   published Google Sheet CSV endpoints below, cache-busted with
+   _ts=Date.now() to dodge Google's edge cache.
+
+   Writes: GAS_WEB_APP_URL below must point at the Manyara Afro
+   Reggae deployment's /exec URL (see companion Code.gs) so every
+   submit + approval + warehouse pipeline step + install confirmation
+   also POSTs into the Manyara Afro Reggae OFCI Material spreadsheet
+   ("Procurement Requests" / "Custom Material Register" tabs)
+   automatically. Left blank until that Apps Script project is
+   deployed — see the configLink toast below for instructions.
+
+   GAS_WEB_APP_URL is intentionally blank below: this is a brand-new
+   spreadsheet, so it needs its own brand-new Apps Script deployment
+   (do NOT point this at the old Gumbo Yard /exec URL — that script
+   is bound to a different spreadsheet). Deploy the companion Code.gs
+   to THIS workbook (Extensions -> Apps Script -> Deploy -> New
+   deployment) and paste the resulting /exec URL in below.
+
+   MATERIAL MASTER (Location + Qty Remaining) — the Manyara Material
+   tab (CSV_CATALOG_URL) is the warehouse's Material Master. Two
+   columns drive the pick screen and must exist on that tab:
+     "Warehouse Location"  — free text, e.g. "Rack B12"
+     "Qty Remaining"       — numeric, warehouse-maintained
+   Both are read generically by catalogRowsToObjects() — no code
+   change needed once the columns exist. Until they're added, the
+   pick-location callout on the warehouse ticket just doesn't render.
+   On Release, qtyReleased is subtracted from Qty Remaining locally
+   AND posted to Code.gs as { action:"adjust_inventory", ofciId,
+   qtyDelta }, which needs a matching handler server-side to persist
+   back to the sheet — until that handler exists, the decrement is
+   local-only and resets on the next catalog reload.
+   ============================================================ */
+const CONFIG = {
+  GAS_WEB_APP_URL: "https://script.google.com/macros/s/AKfycby9n5jAvYFT1LGlCTJ2uBAGG7UpsM1UY0uH_vTKRX1w0b5uAkU74PRalTy_TAX-EahJog/exec",
+  CSV_CATALOG_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJO6xM50m3OxyQ8_RIihrBDsF5cGH5uh_e3uvCDZgiIiOdAf5Jrgu2Se0T5bNo_pYMIVCG8LkoOosd/pub?gid=1356716202&single=true&output=csv",
+  CSV_CUSTOM_REGISTER_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJO6xM50m3OxyQ8_RIihrBDsF5cGH5uh_e3uvCDZgiIiOdAf5Jrgu2Se0T5bNo_pYMIVCG8LkoOosd/pub?gid=221631863&single=true&output=csv",
+  CSV_PROCUREMENT_REQUESTS_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRJO6xM50m3OxyQ8_RIihrBDsF5cGH5uh_e3uvCDZgiIiOdAf5Jrgu2Se0T5bNo_pYMIVCG8LkoOosd/pub?gid=1550462473&single=true&output=csv",
+  PROJECT_TAG: "MANYARA-AFRO-REGGAE"
+};
+
+/* ============================================================
+   CATALOG — populated live from CSV_CATALOG_URL on load (see
+   loadCatalogFromSheet below). The "Manyara Material" tab is
+   a formatted register (title rows, then a header row, then data
+   rows, then a subtotal/notes footer) rather than a flat table, so
+   parseCatalogCSV() below locates the real header row and stops at
+   the first blank spacer row instead of treating row 1 as headers.
+   CATALOG starts empty; it paints in shortly after page load.
+   ============================================================ */
+let CATALOG = [];
+// Looks a requisition's OFCI ID up against the live Material Master
+// (CATALOG). This is how the warehouse view answers "where is it /
+// how much is left" without warehouse ever touching procurement data —
+// it only ever reads the same OFCI list everyone else reads.
+function getCatalogItem(ofciId){
+  if(!ofciId) return null;
+  return CATALOG.find(i => i.code === ofciId) || null;
+}
+
+/* ============================================================
+   WORKFLOW / STATUS PIPELINE (v2)
+   Pending -> Approved -> Received -> Picking -> Ready for Release
+   -> Released -> Delivered -> (GC confirms install) -> Closed
+   Denied branches off Pending. Every transition is a guided button
+   (not a free-form dropdown) so nobody can skip a stage by mistake,
+   and every transition appends a timestamped line to whResponse —
+   a running audit trail visible to every role on that ticket.
+   ============================================================ */
+const STATUS_META = {
+  "Pending":           { gc: "Submitted — Waiting for Owner Approval" },
+  "Denied":            { gc: "Denied" },
+  "Approved":          { gc: "Approved — Waiting for Warehouse" },
+  "Received":          { gc: "Warehouse Received Request" },
+  "Picking":           { gc: "Warehouse is Picking Your Material" },
+  "Ready for Release": { gc: "Material Picked — Preparing for Release" },
+  "Released":          { gc: "Material Released — On the Way" },
+  "Delivered":         { gc: "Material Delivered to Site" },
+  "Installed":         { gc: "Installed — Closing Out" },
+  "Closed":            { gc: "Closed — Complete" },
+  "Partial Release":   { gc: "Partial Release" } // legacy status, still renders if present in old sheet rows
+};
+const WAREHOUSE_ACTIVE_STAGES = ["Approved","Received","Picking","Ready for Release","Released","Delivered"];
+const WAREHOUSE_STEPS = {
+  "Approved":          { label: "Receive Request",  action: "Received",         next: "Received" },
+  "Received":          { label: "Start Picking",    action: "Picking Started",  next: "Picking" },
+  "Picking":           { label: "Picking Complete", action: "Picking Complete", next: "Ready for Release" },
+  "Ready for Release": { label: "Release Material", action: "Released",         next: "Released", needsRelease: true },
+  "Released":          { label: "Mark Delivered",   action: "Delivered",        next: "Delivered" }
+};
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const LS_KEY = "manyaraAfroReggae_material_requests_v1";
+const LS_ROLE = "manyaraAfroReggae_role_pref";
+const LS_NAME = "manyaraAfroReggae_gc_name_pref";
+
+let requests = loadRequests();
+let currentRole = localStorage.getItem(LS_ROLE) || "gc";
+let currentMode = "catalog";
+let selectedCatalogItem = null;
+
+function loadRequests(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || []; }catch(e){ return []; }
+}
+function saveRequests(pushRecord){
+  localStorage.setItem(LS_KEY, JSON.stringify(requests));
+  pushToSheet(pushRecord || requests[0]);
+}
+function nextRequestNo(){
+  const n = requests.length + 1;
+  return "REQ-" + String(n).padStart(4,"0");
+}
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove("show"), 2600);
+}
+// Appends one timestamped, attributed line to a ticket's audit-trail
+// field rather than overwriting it — every stage transition (approve,
+// deny, receive, pick, release, deliver, install, close) stacks here
+// so the whole history stays visible to every role on the ticket.
+function stampLog(rec, action, extra){
+  const session = getSession();
+  const who = session ? (session.name + " — " + session.partyName) : "Unknown";
+  const line = "[" + action + " — " + who + " — " + todayStr() + "]" + (extra ? " " + extra : "");
+  rec.whResponse = (rec.whResponse ? rec.whResponse + "\n" : "") + line;
+}
+
+/* ============================================================
+   ROLE (driven entirely by login session — no free toggle)
+   Three views: gc, approval (OR + Owner), warehouse.
+   ============================================================ */
+const viewGc = document.getElementById("viewGc");
+const viewApproval = document.getElementById("viewApproval");
+const viewWarehouse = document.getElementById("viewWarehouse");
+
+function setRole(role){
+  currentRole = role;
+  localStorage.setItem(LS_ROLE, role);
+  viewGc.style.display = role==="gc" ? "" : "none";
+  viewApproval.style.display = role==="approval" ? "" : "none";
+  viewWarehouse.style.display = role==="warehouse" ? "" : "none";
+  renderAll();
+}
+
+/* ============================================================
+   CATALOG DATALIST + PREVIEW
+   ============================================================ */
+const taskCodeList = document.getElementById("taskCodeList");
+function populateCatalogDatalist(){
+  taskCodeList.innerHTML = "";
+  CATALOG.forEach(item=>{
+    const opt = document.createElement("option");
+    opt.value = item.code + " — " + item.material;
+    taskCodeList.appendChild(opt);
+  });
+}
+populateCatalogDatalist();
+
+const taskCodeInput = document.getElementById("taskCodeInput");
+const catalogPreview = document.getElementById("catalogPreview");
+const unitInput = document.getElementById("unitInput");
+
+taskCodeInput.addEventListener("input", ()=>{
+  const val = taskCodeInput.value.trim();
+  const match = CATALOG.find(i => (i.code + " — " + i.material) === val) ||
+                CATALOG.find(i => i.code.toLowerCase() === val.toLowerCase());
+  if(match){
+    selectedCatalogItem = match;
+    catalogPreview.style.display = "block";
+    catalogPreview.innerHTML = `
+      <div class="ck-row"><span class="ck-key">OFCI ID</span><span class="ck-val mono">${match.code} <span class="ofci-chip">OFCI</span></span></div>
+      <div class="ck-row"><span class="ck-key">CSI Division</span><span class="ck-val">${match.division}</span></div>
+      <div class="ck-row"><span class="ck-key">Category</span><span class="ck-val">${match.category}</span></div>
+      <div class="ck-row"><span class="ck-key">Draw Alignment</span><span class="ck-val">${match.drawAlignment}</span></div>
+      <div class="ck-row"><span class="ck-key">Description</span><span class="ck-val">${match.spec}</span></div>
+      <div class="ck-row"><span class="ck-key">Est. Qty / Unit Cost</span><span class="ck-val">${match.estQty}${match.estQty && match.estUnitCost ? " · " : ""}${match.estUnitCost}</span></div>
+      <div class="ck-row"><span class="ck-key">Lead Time</span><span class="ck-val">${match.leadTime}</span></div>
+      <div class="ck-row"><span class="ck-key">Critical Path</span><span class="ck-val">${match.criticalPath}</span></div>
+    `;
+    unitInput.value = match.unit;
+  } else {
+    selectedCatalogItem = null;
+    catalogPreview.style.display = "none";
+    unitInput.value = "";
+  }
+});
+
+/* mode switch */
+const modeCatalogBtn = document.getElementById("modeCatalogBtn");
+const modeCustomBtn = document.getElementById("modeCustomBtn");
+const catalogFields = document.getElementById("catalogFields");
+const customFields = document.getElementById("customFields");
+modeCatalogBtn.addEventListener("click", ()=>{
+  currentMode="catalog";
+  modeCatalogBtn.classList.add("active"); modeCustomBtn.classList.remove("active");
+  catalogFields.style.display=""; customFields.style.display="none";
+  document.getElementById("modeHint").textContent = "Pulls from material already staged in the OFCI warehouse — request routes straight to dispatch.";
+  document.getElementById("submitBtn").textContent = "Submit Requisition — Warehouse";
+});
+modeCustomBtn.addEventListener("click", ()=>{
+  currentMode="custom";
+  modeCustomBtn.classList.add("active"); modeCatalogBtn.classList.remove("active");
+  catalogFields.style.display="none"; customFields.style.display="";
+  unitInput.removeAttribute("readonly");
+  document.getElementById("modeHint").textContent = "For material not stocked in the warehouse — GC sources and orders it directly. Logged here as the Owner's Rep approval record and GC's request/receipt trail.";
+  document.getElementById("submitBtn").textContent = "Submit for OR Approval";
+});
+
+/* remember requester name */
+const requestedByInput = document.getElementById("requestedByInput");
+requestedByInput.value = localStorage.getItem(LS_NAME) || "";
+
+/* ============================================================
+   SUBMIT REQUEST
+   ============================================================ */
+document.getElementById("requestForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+
+  const qty = document.getElementById("qtyInput").value;
+  const notes = document.getElementById("notesInput").value.trim();
+  const requestedBy = requestedByInput.value.trim();
+
+  if(!requestedBy){ showToast("Enter requester name."); return; }
+  if(!qty || Number(qty) <= 0){ showToast("Enter a quantity."); return; }
+
+  const base = {
+    status: "Pending",
+    whResponse: "",
+    qtyReleased: "",
+    dateReleased: "",
+    approvedBy: "", dateApproved: "",
+    receivedBy: "", dateReceived: "",
+    deliveredBy: "", dateDelivered: "",
+    qtyInstalled: "", installNotes: "", installPhotoUrl: "",
+    installedBy: "", dateInstalled: "", dateClosed: "",
+    qtyReturned: ""
+  };
+
+  let record;
+  if(currentMode === "catalog"){
+    if(!selectedCatalogItem){ showToast("Select a valid catalog item."); return; }
+    const c = selectedCatalogItem;
+    record = Object.assign({
+      id: nextRequestNo(),
+      dateSubmitted: todayStr(),
+      ofciId: c.code,
+      csiDivision: c.division,
+      materialCategory: c.category,
+      material: c.material,
+      spec: c.spec,
+      unit: unitInput.value.trim() || c.unit,
+      qty: qty,
+      notes: notes,
+      requestedBy: requestedBy,
+      lineType: "Catalog"
+    }, base);
+  } else {
+    const material = document.getElementById("customMaterial").value.trim();
+    const csiDivision = document.getElementById("customDivision").value.trim();
+    const ofciId = document.getElementById("customTaskCode").value.trim();
+    const spec = document.getElementById("customSpec").value.trim();
+    const unit = unitInput.value.trim();
+    if(!material){ showToast("Enter a proposed material name."); return; }
+    record = Object.assign({
+      id: nextRequestNo(),
+      dateSubmitted: todayStr(),
+      ofciId: ofciId || "—",
+      csiDivision: csiDivision || "—",
+      materialCategory: "",
+      material: material,
+      spec: spec,
+      unit: unit || "—",
+      qty: qty,
+      notes: notes,
+      requestedBy: requestedBy,
+      lineType: "Custom"
+    }, base);
+  }
+
+  requests.unshift(record);
+  localStorage.setItem(LS_NAME, requestedBy);
+  saveRequests(record);
+  showToast(record.id + " submitted — waiting for Owner's Rep approval.");
+
+  document.getElementById("requestForm").reset();
+  requestedByInput.value = requestedBy;
+  catalogPreview.style.display = "none";
+  selectedCatalogItem = null;
+  if(currentMode==="custom"){ unitInput.removeAttribute("readonly"); } else { unitInput.setAttribute("readonly","true"); }
+
+  renderAll();
+});
+
+/* ============================================================
+   RENDER TICKETS
+   mode: 'gc' | 'approval' | 'warehouse' | 'readonly'
+   ============================================================ */
+function statusClass(status){
+  return {
+    "Pending":"pending","Denied":"denied","Approved":"approved","Received":"received",
+    "Picking":"picking","Ready for Release":"ready","Released":"released","Delivered":"delivered",
+    "Installed":"installed","Closed":"closed","Partial Release":"partial"
+  }[status] || "pending";
+}
+
+// Warehouse-only callout: SKU → Location → Qty Remaining, looked up
+// live from the Material Master (CATALOG), never from the GC request
+// itself. Custom (non-OFCI) lines have no catalog match and no
+// warehouse leg, so this renders nothing for them.
+function pickLocationHTML(r){
+  if(r.lineType === 'Custom') return "";
+  const item = getCatalogItem(r.ofciId);
+  if(!item || (!item.whLocation && item.qtyRemaining === "")) return "";
+  return `
+  <div class="ticket-notes" style="border-color:var(--yellow);display:flex;gap:16px;flex-wrap:wrap;">
+    ${item.whLocation ? `<span><span class="ck-key" style="display:block;">LOCATION</span><b class="mono" style="color:var(--yellow);">${item.whLocation}</b></span>` : ""}
+    ${item.qtyRemaining !== "" ? `<span><span class="ck-key" style="display:block;">QTY REMAINING</span><b class="mono">${item.qtyRemaining} ${item.unit || ""}</b></span>` : ""}
+  </div>`;
+}
+
+// Always-visible badges for the two quantity variances that were
+// previously only findable by reading the free-text audit log:
+// (1) warehouse released less than the GC originally requested, and
+// (2) GC installed less than what the warehouse actually released
+// (that difference having been auto-credited back to Qty Remaining).
+function varianceBadgesHTML(r){
+  let out = "";
+  const requested = Number(r.qty);
+  const released = Number(r.qtyReleased);
+  if(r.qtyReleased !== "" && !isNaN(requested) && !isNaN(released) && released < requested){
+    out += `<div class="ticket-notes" style="border-color:var(--red);color:var(--red);">⚠ RELEASED SHORT — ${released} of ${requested} ${r.unit} requested (shortfall ${requested - released} ${r.unit})</div>`;
+  }
+  if(r.qtyReturned){
+    out += `<div class="ticket-notes" style="border-color:var(--yellow);color:var(--yellow);">↩ RETURNED TO WAREHOUSE — ${r.qtyReturned} ${r.unit} unused, credited back to Qty Remaining</div>`;
+  }
+  return out;
+}
+function ticketHTML(r, mode){
+  const cls = statusClass(r.status);
+  const meta = STATUS_META[r.status] || {};
+  const gcLine = mode==='gc' && meta.gc ? `<div class="ticket-notes" style="border-color:var(--blue);">${meta.gc}</div>` : "";
+  return `
+  <div class="ticket ${cls}" data-id="${r.id}">
+    <div class="ticket-body">
+      <div class="ticket-top">
+        <div>
+          <div class="ticket-id mono">${r.id} &nbsp;·&nbsp; ${r.ofciId || "—"}${r.lineType==='Custom' ? ' <span class="ofci-chip" style="background:rgba(74,127,181,.15);color:var(--blue);border-color:rgba(74,127,181,.4);">OR APPROVAL</span>':''}</div>
+          <div class="ticket-date">SUBMITTED ${r.dateSubmitted}</div>
+        </div>
+        <span class="stamp ${cls}">${r.status}</span>
+      </div>
+      <div class="ticket-material">${r.material}</div>
+      <div class="ticket-meta">
+        ${r.csiDivision || "—"}${r.materialCategory ? " · " + r.materialCategory : ""} &nbsp;·&nbsp; Qty <b>${r.qty} ${r.unit}</b> &nbsp;·&nbsp; Requested by <b>${r.requestedBy}</b>
+        ${r.spec ? `<br>Spec: ${r.spec}`:''}
+      </div>
+      ${r.notes ? `<div class="ticket-notes">${r.notes}</div>` : ""}
+      ${varianceBadgesHTML(r)}
+      ${mode==='warehouse' ? pickLocationHTML(r) : ""}
+      ${gcLine}
+      ${r.whResponse ? `<div class="ticket-notes" style="border-color:var(--orange-dim);white-space:pre-line;">${r.whResponse}</div>` : ""}
+      ${r.installPhotoUrl ? `<div class="ticket-notes" style="border-color:var(--green);">Install photo: <a href="${r.installPhotoUrl}" target="_blank" rel="noopener" style="color:var(--green);">view</a></div>` : ""}
+      ${actionPanelHTML(r, mode)}
+    </div>
+    <div class="ticket-barcode"></div>
+  </div>`;
+}
+
+function actionPanelHTML(r, mode){
+  const panelId = "panel-" + r.id;
+
+  if(mode === 'approval' && r.status === 'Pending'){
+    return `
+    <div style="margin-top:10px;"><button class="btn btn-ghost btn-small action-toggle">Review request ▾</button></div>
+    <div class="dispatch-panel" id="${panelId}">
+      <div class="field">
+        <label>Reviewer Note (required to deny, optional to approve)</label>
+        <textarea class="ap-note" placeholder="Approval note or denial reason…"></textarea>
+      </div>
+      <div class="dispatch-actions">
+        <button class="btn btn-ghost btn-small ap-deny" style="border-color:var(--red);color:var(--red);">Deny</button>
+        <button class="btn btn-small ap-approve">Approve — Send to Warehouse</button>
+      </div>
+    </div>`;
+  }
+
+  if(mode === 'warehouse'){
+    const step = WAREHOUSE_STEPS[r.status];
+    if(!step){
+      return r.status === 'Delivered'
+        ? `<div class="hint" style="margin-top:10px;">Delivered — awaiting GC installation confirmation to close.</div>`
+        : "";
+    }
+    if(step.needsRelease){
+      return `
+      <div style="margin-top:10px;"><button class="btn btn-ghost btn-small action-toggle">${step.label} ▾</button></div>
+      <div class="dispatch-panel" id="${panelId}">
+        <div class="dispatch-grid">
+          <div class="field" style="margin-bottom:0;"><label>Qty Released</label><input type="number" class="wh-qty" min="0" step="any" value="${r.qtyReleased || r.qty || ''}"></div>
+          <div class="field" style="margin-bottom:0;"><label>Date Released</label><input type="date" class="wh-date" value="${todayStr()}"></div>
+        </div>
+        <div class="field"><label>Release Notes</label><textarea class="wh-note" placeholder="Truck, driver, staging notes…"></textarea></div>
+        <div class="dispatch-actions"><button class="btn btn-small wh-advance" data-next="${step.next}" data-action="${step.action}">${step.label}</button></div>
+      </div>`;
+    }
+    return `
+    <div style="margin-top:10px;">
+      <button class="btn btn-small wh-advance-direct" data-next="${step.next}" data-action="${step.action}">${step.label}</button>
+    </div>`;
+  }
+
+  if(mode === 'gc' && r.status === 'Delivered'){
+    return `
+    <div style="margin-top:10px;"><button class="btn btn-small install-toggle">Confirm Installation ▾</button></div>
+    <div class="dispatch-panel" id="${panelId}">
+      <div class="field-row">
+        <div class="field"><label>Qty Installed</label><input type="number" class="in-qty" min="0" step="any" value="${r.qtyReleased || r.qty}"></div>
+        <div class="hint" style="grid-column:1/-1;">Qty received from warehouse: <b>${r.qtyReleased || r.qty} ${r.unit}</b>. Anything less installed is logged and returned to warehouse stock automatically.</div>
+        <div class="field"><label>Photo (optional)</label><input type="file" class="in-photo" accept="image/*"></div>
+      </div>
+      <div class="field"><label>Install Notes</label><textarea class="in-notes" placeholder="Location installed, condition on arrival…"></textarea></div>
+      <div class="dispatch-actions"><button class="btn btn-small in-confirm">Confirm Installation — Close Request</button></div>
+    </div>`;
+  }
+
+  return "";
+}
+
+function filteredList(list, searchVal, statusVal){
+  return list.filter(r=>{
+    const hay = (r.id+" "+r.ofciId+" "+r.material+" "+r.requestedBy).toLowerCase();
+    const okSearch = !searchVal || hay.includes(searchVal.toLowerCase());
+    const okStatus = !statusVal || r.status === statusVal;
+    return okSearch && okStatus;
+  });
+}
+
+/* wires up the collapsible "▾" toggle shared by every action panel */
+function wireToggles(container){
+  container.querySelectorAll(".action-toggle, .install-toggle").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      btn.closest(".ticket").querySelector(".dispatch-panel").classList.toggle("open");
+    });
+  });
+}
+
+/* ---- GC view ---- */
+function renderGc(){
+  const search = document.getElementById("gcSearch").value;
+  const status = document.getElementById("gcStatusFilter").value;
+  const list = filteredList(requests, search, status);
+  const container = document.getElementById("gcTicketList");
+  document.getElementById("gcCount").textContent = list.length + " of " + requests.length + " requisitions";
+  container.innerHTML = list.length ? list.map(r=>ticketHTML(r,'gc')).join("") :
+    `<div class="empty-state"><div class="stencil">No requisitions yet</div>Submit a request on the left to open the first ticket.</div>`;
+  wireToggles(container);
+  container.querySelectorAll(".in-confirm").forEach(btn=>{
+    btn.addEventListener("click", ()=>confirmInstall(btn));
+  });
+}
+
+/* ---- Approval view (Owner's Rep / Owner) ---- */
+function renderApproval(){
+  const search = document.getElementById("apSearch").value;
+  const pending = filteredList(requests.filter(r=>r.status==="Pending"), search, "");
+  const queueEl = document.getElementById("apTicketList");
+  document.getElementById("apCount").textContent = pending.length + " awaiting approval";
+  queueEl.innerHTML = pending.length ? pending.map(r=>ticketHTML(r,'approval')).join("") :
+    `<div class="empty-state"><div class="stencil">Queue is empty</div>No requests are waiting for approval.</div>`;
+  wireToggles(queueEl);
+  queueEl.querySelectorAll(".ap-approve").forEach(btn=>{
+    btn.addEventListener("click", ()=>decideApproval(btn, true));
+  });
+  queueEl.querySelectorAll(".ap-deny").forEach(btn=>{
+    btn.addEventListener("click", ()=>decideApproval(btn, false));
+  });
+
+  const allSearch = document.getElementById("apAllSearch").value;
+  const allStatus = document.getElementById("apAllStatusFilter").value;
+  const all = filteredList(requests, allSearch, allStatus);
+  const allEl = document.getElementById("apAllTicketList");
+  document.getElementById("apAllCount").textContent = all.length + " of " + requests.length + " requisitions";
+  allEl.innerHTML = all.length ? all.map(r=>ticketHTML(r,'readonly')).join("") :
+    `<div class="empty-state"><div class="stencil">No requisitions yet</div></div>`;
+}
+function decideApproval(btn, approve){
+  const ticketEl = btn.closest(".ticket");
+  const id = ticketEl.getAttribute("data-id");
+  const rec = requests.find(r=>r.id===id);
+  if(!rec) return;
+  const note = ticketEl.querySelector(".ap-note").value.trim();
+  if(approve){
+    rec.status = "Approved";
+    rec.approvedBy = getSession() ? getSession().name : "";
+    rec.dateApproved = todayStr();
+    stampLog(rec, "Approved", note);
+    showToast(id + " approved — routed to warehouse.");
+  } else {
+    if(!note){ showToast("Add a denial reason before denying."); return; }
+    rec.status = "Denied";
+    stampLog(rec, "Denied", note);
+    showToast(id + " denied.");
+  }
+  saveRequests(rec);
+  renderAll();
+}
+
+/* ---- Warehouse view ---- */
+function renderWarehouse(){
+  const search = document.getElementById("whSearch").value;
+  const statusVal = document.getElementById("whStatusFilter").value;
+  let list;
+  if(statusVal === "ALL"){ list = filteredList(requests, search, ""); }
+  else if(statusVal){ list = filteredList(requests, search, statusVal); }
+  else { list = filteredList(requests.filter(r=>WAREHOUSE_ACTIVE_STAGES.includes(r.status)), search, ""); }
+  const container = document.getElementById("whTicketList");
+  document.getElementById("whCount").textContent = list.length + " of " + requests.length + " requisitions";
+  container.innerHTML = list.length ? list.map(r=>ticketHTML(r, WAREHOUSE_ACTIVE_STAGES.includes(r.status) ? 'warehouse' : 'readonly')).join("") :
+    `<div class="empty-state"><div class="stencil">Queue is empty</div>Approved requisitions will appear here for picking and release.</div>`;
+  wireToggles(container);
+  container.querySelectorAll(".wh-advance, .wh-advance-direct").forEach(btn=>{
+    btn.addEventListener("click", ()=>advanceWarehouse(btn));
+  });
+}
+function advanceWarehouse(btn){
+  const ticketEl = btn.closest(".ticket");
+  const id = ticketEl.getAttribute("data-id");
+  const rec = requests.find(r=>r.id===id);
+  if(!rec) return;
+  const next = btn.getAttribute("data-next");
+  const actionLabel = btn.getAttribute("data-action");
+  let extra = "";
+  if(btn.classList.contains("wh-advance")){
+    const panel = btn.closest(".dispatch-panel");
+    rec.qtyReleased = panel.querySelector(".wh-qty").value;
+    rec.dateReleased = panel.querySelector(".wh-date").value || todayStr();
+    const note = panel.querySelector(".wh-note").value.trim();
+    extra = "Qty " + rec.qtyReleased + " " + rec.unit + (note ? " — " + note : "");
+    // Release is the only step that actually moves material out of the
+    // warehouse, so it's the only step that touches Qty Remaining.
+    if(rec.lineType !== 'Custom'){
+      const released = Number(rec.qtyReleased);
+      if(!isNaN(released) && released > 0) adjustCatalogInventory(rec.ofciId, -released);
+    }
+    // Flag a partial release as a first-class, always-visible fact —
+    // not something that only shows up if the warehouse worker happens
+    // to type it into the free-text note.
+    const requested = Number(rec.qty);
+    const released = Number(rec.qtyReleased);
+    if(!isNaN(requested) && !isNaN(released) && released < requested){
+      const shortfall = requested - released;
+      extra += " — SHORT " + shortfall + " " + rec.unit + " vs. requested";
+      stampLog(rec, "Partial Release", "Released " + released + " of " + requested + " " + rec.unit + " requested — shortfall " + shortfall + " " + rec.unit + (note ? " (" + note + ")" : ""));
+    }
+  }
+  rec.status = next;
+  const session = getSession();
+  if(next === "Received"){ rec.receivedBy = session ? session.name : ""; rec.dateReceived = todayStr(); }
+  if(next === "Delivered"){ rec.deliveredBy = session ? session.name : ""; rec.dateDelivered = todayStr(); }
+  stampLog(rec, actionLabel, extra);
+  saveRequests(rec);
+  renderAll();
+  showToast(id + " → " + next);
+}
+
+/* ---- GC install confirmation (auto-closes the request) ---- */
+function confirmInstall(btn){
+  const ticketEl = btn.closest(".ticket");
+  const id = ticketEl.getAttribute("data-id");
+  const rec = requests.find(r=>r.id===id);
+  if(!rec) return;
+  const panel = btn.closest(".dispatch-panel");
+  const qty = panel.querySelector(".in-qty").value;
+  const notes = panel.querySelector(".in-notes").value.trim();
+  const file = panel.querySelector(".in-photo").files[0];
+
+  btn.disabled = true;
+  btn.textContent = "Saving…";
+
+  const finish = (photoUrl)=>{
+    const session = getSession();
+    rec.qtyInstalled = qty;
+    rec.installNotes = notes;
+    rec.installPhotoUrl = photoUrl || rec.installPhotoUrl || "";
+    rec.installedBy = session ? session.name : "";
+    rec.dateInstalled = todayStr();
+    rec.dateClosed = todayStr();
+    stampLog(rec, "Installed", "Qty " + qty + " " + rec.unit + (notes ? " — " + notes : ""));
+
+    // If less was installed than the GC actually received from the
+    // warehouse, the difference is unused material sitting in the
+    // field — credit it back to Qty Remaining automatically instead
+    // of relying on someone noticing a note and manually re-entering
+    // it as a "Receive Shipment." Compared against qtyReleased (what
+    // was actually handed over), not the original qty requested.
+    const onHand = Number(rec.qtyReleased || rec.qty);
+    const installed = Number(qty);
+    if(rec.lineType !== 'Custom' && !isNaN(onHand) && !isNaN(installed) && installed < onHand){
+      const returned = onHand - installed;
+      rec.qtyReturned = String(returned);
+      adjustCatalogInventory(rec.ofciId, returned);
+      stampLog(rec, "Returned to Warehouse", returned + " " + rec.unit + " unused — credited back to Qty Remaining");
+    }
+
+    stampLog(rec, "Closed", "Auto-closed on install confirmation — no manual close needed");
+    rec.status = "Closed";
+    saveRequests(rec);
+    renderAll();
+    showToast(id + " installed — request closed." + (rec.qtyReturned ? " " + rec.qtyReturned + " " + rec.unit + " returned to warehouse." : ""));
+  };
+
+  if(file && CONFIG.GAS_WEB_APP_URL){
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      fetch(CONFIG.GAS_WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify({ action:"upload_photo", requestId: id, filename: file.name, dataUrl: reader.result })
+      }).then(r=>r.json()).then(res=>{
+        finish(res && res.ok ? res.url : "");
+      }).catch(()=>{
+        finish("");
+        showToast("Photo upload failed — installation saved without photo.");
+      });
+    };
+    reader.readAsDataURL(file);
+  } else {
+    finish("");
+  }
+}
+
+function renderAll(){
+  renderGc();
+  renderApproval();
+  renderWarehouse();
+}
+
+document.getElementById("gcSearch").addEventListener("input", renderGc);
+document.getElementById("gcStatusFilter").addEventListener("change", renderGc);
+document.getElementById("apSearch").addEventListener("input", renderApproval);
+document.getElementById("apAllSearch").addEventListener("input", renderApproval);
+document.getElementById("apAllStatusFilter").addEventListener("change", renderApproval);
+document.getElementById("whSearch").addEventListener("input", renderWarehouse);
+document.getElementById("whStatusFilter").addEventListener("change", renderWarehouse);
+document.getElementById("whExportBtn").addEventListener("click", ()=>exportAllTSV());
+
+/* ============================================================
+   CSV PARSING (handles quoted fields containing commas)
+   ============================================================ */
+function parseCSV(text){
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+  for(let i=0;i<text.length;i++){
+    const c = text[i], next = text[i+1];
+    if(inQuotes){
+      if(c === '"' && next === '"'){ field += '"'; i++; }
+      else if(c === '"'){ inQuotes = false; }
+      else { field += c; }
+    } else {
+      if(c === '"'){ inQuotes = true; }
+      else if(c === ','){ row.push(field); field = ""; }
+      else if(c === '\r'){ /* skip */ }
+      else if(c === '\n'){ row.push(field); rows.push(row); row = []; field = ""; }
+      else { field += c; }
+    }
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(r => r.length > 1 || (r[0] && r[0].trim()!==""));
+}
+function csvToObjects(text){
+  const rows = parseCSV(text);
+  if(!rows.length) return [];
+  const headers = rows[0].map(h=>h.trim());
+  return rows.slice(1).filter(r=>r.some(v=>v && v.trim()!=="")).map(r=>{
+    const obj = {};
+    headers.forEach((h,i)=>{ obj[h] = (r[i] !== undefined ? r[i] : "").trim(); });
+    return obj;
+  });
+}
+async function fetchCSV(url){
+  const bust = url + (url.includes("?") ? "&" : "?") + "_ts=" + Date.now();
+  const res = await fetch(bust);
+  if(!res.ok) throw new Error("HTTP " + res.status);
+  return await res.text();
+}
+
+/* The "Manyara Material" tab is a formatted register, not a
+   flat table: a title row, a subtitle row, a blank row, THEN the
+   real header row ("...CSI Division | Material Category | Material
+   Item..."), then data rows, then a blank spacer row followed by a
+   subtotal row and a footnote. csvToObjects() assumes row 1 is the
+   header, so it can't read this directly — this finds the real
+   header row by content, and stops at the first row whose first
+   (OFCI ID) cell is empty, which is exactly the spacer row right
+   before the subtotal/footnote block. */
+function catalogRowsToObjects(text){
+  const rows = parseCSV(text);
+  const headerIdx = rows.findIndex(r => r.some(c => c.trim() === "Material Item"));
+  if(headerIdx === -1) return [];
+  const headers = rows[headerIdx].map(h=>h.trim());
+  const items = [];
+  for(let i=headerIdx+1;i<rows.length;i++){
+    const row = rows[i];
+    const idVal = (row[0]||"").trim();
+    if(!idVal) break; // hit the spacer row before the subtotal/footnote — stop
+    const obj = {};
+    headers.forEach((h,idx)=>{ obj[h] = (row[idx]!==undefined?row[idx]:"").trim(); });
+    obj["OFCI ID"] = idVal; // first column's header cell is oddly labeled "A" in the sheet — use it positionally
+    items.push(obj);
+  }
+  return items;
+}
+
+/* Est. Unit Cost / Est. Qty are cost-estimate text like "$6/SF",
+   "$250 EA", or "Package" — there's no dedicated Unit column on this
+   register, so this makes a best-effort guess. The Unit field stays
+   editable in the form either way, since this is a heuristic. */
+function guessUnitFromCatalogRow(estUnitCost, estQty){
+  const cost = (estUnitCost||"").trim();
+  let m = cost.match(/\/([A-Za-z]+)\s*$/);       // "$6/SF" -> SF
+  if(m) return m[1].toUpperCase();
+  m = cost.match(/\$[\d,]+\s+([A-Za-z]+)\s*$/);  // "$250 EA" -> EA
+  if(m) return m[1].toUpperCase();
+  if(cost && /^[A-Za-z][A-Za-z ]*$/.test(cost)) return cost; // "Package"
+  const qty = (estQty||"").trim();
+  if(qty && qty.toLowerCase() !== "allowance" && /^[A-Za-z][A-Za-z ]*$/.test(qty)) return qty;
+  return "";
+}
+
+/* ============================================================
+   LIVE CATALOG SYNC — replaces fallback CATALOG on load
+   ============================================================ */
+async function loadCatalogFromSheet(){
+  if(!CONFIG.CSV_CATALOG_URL) return;
+  try{
+    const text = await fetchCSV(CONFIG.CSV_CATALOG_URL);
+    const rows = catalogRowsToObjects(text);
+    if(!rows.length) return;
+    const seen = {};
+    const live = rows.map(r=>{
+      let code = r["OFCI ID"] || "";
+      if(seen[code]){ seen[code]++; code = code + "-" + seen[code]; } else { seen[code] = 1; }
+      return {
+        code: code,
+        division: r["CSI Division"] || "",
+        category: r["Material Category"] || "",
+        material: r["Material Item"] || "",
+        drawAlignment: r["Draw Alignment"] || "",
+        spec: r["Description / Notes"] || r["Description"] || "",
+        source: r["Source"] || "",
+        procClass: r["Procurement Class"] || "",
+        estQty: r["Est. Qty"] || "",
+        estUnitCost: r["Est. Unit Cost (Midpoint)"] || r["Est. Unit Cost"] || "",
+        estMaterialCost: r["Est. Material Cost"] || "",
+        leadTime: r["Lead Time"] || "",
+        criticalPath: r["Critical Path"] || "",
+        // Manyara Material has a dedicated "Unit" column, so use it
+        // directly; fall back to the cost-text heuristic only if it's
+        // ever blank on a given row.
+        unit: r["Unit"] || guessUnitFromCatalogRow(r["Est. Unit Cost (Midpoint)"] || r["Est. Unit Cost"], r["Est. Qty"]),
+        // OFCI list doubles as the warehouse Material Master (see design
+        // note): these two columns are the only warehouse-specific fields
+        // layered on top of the same OFCI register everyone else reads.
+        // Blank until "Warehouse Location" / "Qty Remaining" columns exist
+        // on the Manyara Material tab — safe no-op until then.
+        whLocation: r["Warehouse Location"] || "",
+        qtyRemaining: r["Qty Remaining"] || ""
+      };
+    }).filter(item => item.material);
+    if(live.length){
+      CATALOG = live;
+      populateCatalogDatalist();
+      catalogSourceLive = true;
+    }
+  }catch(e){
+    console.warn("Manyara Material catalog live sync failed.", e);
+    catalogSourceLive = false;
+  }
+  updateSyncBanner();
+}
+let catalogSourceLive = false;
+
+/* ============================================================
+   LIVE REQUEST SYNC — pulls GC Requests + Material Request
+   Register from the sheet and merges into the local ticket log.
+
+   Rows already present locally are RECONCILED, not just skipped:
+   whResponse is an append-only audit trail (stampLog only ever
+   adds lines), so "more lines" reliably means "further along in
+   the pipeline, from some device." Whichever side has the longer
+   log wins and its fields fully replace the local record. This is
+   what makes status changes (e.g. OR approving on the OR device)
+   show up on the warehouse device automatically, without a manual
+   "reset local cache." A record this same tab just edited always
+   has the longest log locally, so it can't be clobbered by a
+   slightly-stale poll landing mid-edit.
+   ============================================================ */
+function logLineCount(whResponse){
+  return (whResponse || "").split("\n").filter(l=>l.trim()).length;
+}
+function rowToRequest(r, lineType){
+  const shared = {
+    id: r["Request No."] || "",
+    dateSubmitted: r["Date Submitted"] || "",
+    ofciId: r["OFCI ID"] || "",
+    requestedBy: r["Requested By (GC)"] || "",
+    qtyReleased: r["Qty Released"] || "",
+    dateReleased: r["Date Released"] || "",
+    approvedBy: r["Approved By"] || "",
+    dateApproved: r["Date Approved"] || "",
+    receivedBy: r["Received By"] || "",
+    dateReceived: r["Date Received"] || "",
+    deliveredBy: r["Delivered By"] || "",
+    dateDelivered: r["Date Delivered"] || "",
+    qtyInstalled: r["Qty Installed"] || "",
+    installNotes: r["Install Notes"] || "",
+    installPhotoUrl: r["Install Photo URL"] || "",
+    installedBy: r["Installed By"] || "",
+    dateInstalled: r["Date Installed"] || "",
+    dateClosed: r["Date Closed"] || "",
+    qtyReturned: r["Qty Returned to Warehouse"] || ""
+  };
+  if(lineType === "Catalog"){
+    return Object.assign({
+      csiDivision: r["CSI Division"] || "",
+      materialCategory: r["Material Category"] || "",
+      material: r["Material Item"] || "",
+      spec: "",
+      unit: r["Unit"] || "",
+      qty: r["Qty Requested"] || "",
+      notes: r["Notes / Special Specs"] || "",
+      status: r["Warehouse Status"] || "Pending",
+      whResponse: r["Linked Task Status Explanation"] || "",
+      lineType: "Catalog"
+    }, shared);
+  }
+  return Object.assign({
+    csiDivision: r["CSI Division"] || "",
+    materialCategory: "",
+    material: r["Proposed Material Name"] || "",
+    spec: r["Full Specification / Notes"] || "",
+    unit: r["Unit"] || "",
+    qty: r["Qty Requested"] || "",
+    notes: "",
+    status: r["Status"] || "Pending",
+    whResponse: r["Owner/Warehouse Response"] || "",
+    lineType: "Custom"
+  }, shared);
+}
+async function loadExistingRequestsFromSheets(){
+  const localById = new Map(requests.map(r=>[r.id, r]));
+  // Only treat a row as a real request if "Request No." actually matches
+  // the REQ-#### format the app generates. Guards against stray
+  // instructional/placeholder text sitting in a sheet row (e.g. a
+  // leftover template note) getting pulled in as a fake ticket.
+  const looksLikeRequest = r => /^REQ-\d+$/i.test((r["Request No."]||"").trim());
+  let pulled = [];
+  try{
+    if(CONFIG.CSV_PROCUREMENT_REQUESTS_URL){
+      const text = await fetchCSV(CONFIG.CSV_PROCUREMENT_REQUESTS_URL);
+      pulled = pulled.concat(csvToObjects(text).filter(looksLikeRequest).map(r=>rowToRequest(r,"Catalog")));
+    }
+  }catch(e){ console.warn("Procurement Requests sync failed", e); }
+  try{
+    if(CONFIG.CSV_CUSTOM_REGISTER_URL){
+      const text = await fetchCSV(CONFIG.CSV_CUSTOM_REGISTER_URL);
+      pulled = pulled.concat(csvToObjects(text).filter(looksLikeRequest).map(r=>rowToRequest(r,"Custom")));
+    }
+  }catch(e){ console.warn("Custom Material Register sync failed", e); }
+
+  let added = 0, updated = 0;
+  pulled.forEach(rec=>{
+    if(!rec.id) return;
+    const local = localById.get(rec.id);
+    if(!local){
+      requests.push(rec);
+      localById.set(rec.id, rec);
+      added++;
+    } else if(logLineCount(rec.whResponse) > logLineCount(local.whResponse)){
+      Object.assign(local, rec); // remote is further along — adopt it, keep same object identity
+      updated++;
+    }
+  });
+  if(added || updated){
+    requests.sort((a,b)=> (b.dateSubmitted||"").localeCompare(a.dateSubmitted||"") || (b.id||"").localeCompare(a.id||""));
+    localStorage.setItem(LS_KEY, JSON.stringify(requests));
+    renderAll();
+  }
+  sheetsReadLive = true;
+  updateSyncBanner();
+}
+let sheetsReadLive = false;
+
+/* ============================================================
+   AUTO-SYNC — polls the sheet on an interval and whenever the tab
+   regains focus/visibility, so a status change made on one device
+   (e.g. OR approving a request) shows up on another (e.g. the
+   warehouse queue) without anyone touching "reset local cache."
+   30s is a compromise between snappy cross-role sync and not
+   hammering Google's published-CSV endpoint.
+   ============================================================ */
+const AUTO_SYNC_MS = 30000;
+function autoSyncTick(){
+  loadCatalogFromSheet();       // picks up new Location / Qty Remaining edits
+  loadExistingRequestsFromSheets(); // picks up status changes from other roles/devices
+}
+setInterval(autoSyncTick, AUTO_SYNC_MS);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) autoSyncTick(); });
+window.addEventListener("focus", autoSyncTick);
+
+/* ============================================================
+   SYNC BANNER
+   ============================================================ */
+const syncStatusEl = document.getElementById("syncStatus");
+const footerStatusEl = document.getElementById("footerStatus");
+function updateSyncBanner(){
+  if(CONFIG.GAS_WEB_APP_URL){
+    syncStatusEl.innerHTML = `<span class="dot live"></span>Live sync active — reading and writing MANYARA_AFRO_REGGAE_MATERIAL`;
+  } else if(sheetsReadLive || catalogSourceLive){
+    syncStatusEl.innerHTML = `<span class="dot local"></span>Reading live from Google Sheets — no Apps Script yet, so new requests/pipeline updates save to this device only. Use Copy Row / Export All to paste into the sheet.`;
+  } else {
+    syncStatusEl.innerHTML = `<span class="dot local"></span>Local device storage — attempting to reach Google Sheets…`;
+  }
+  if(footerStatusEl){
+    const base = "MANYARA AFRO REGGAE · CHINA IMPORT OFCI MATERIAL SYSTEM";
+    if(sheetsReadLive || catalogSourceLive){
+      const t = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      footerStatusEl.textContent = base + " · LAST SYNCED " + t.toUpperCase();
+    } else {
+      footerStatusEl.textContent = base + " · CONNECTING TO GOOGLE SHEETS…";
+    }
+  }
+}
+document.getElementById("configLink").addEventListener("click", ()=>{
+  showToast("Deploy Code.gs as a Web App, then paste the /exec URL into GAS_WEB_APP_URL in this file's CONFIG block.");
+});
+document.getElementById("resetLocalLink").addEventListener("click", ()=>{
+  // Wipes ONLY this device's cached ticket log (requests re-populate
+  // from the live sheet on reload). Does not touch the Google Sheet
+  // or any other device's local cache. Useful when a stale/removed
+  // sheet row is still showing here because local storage never
+  // auto-deletes — it only ever adds rows it hasn't seen before.
+  if(confirm("Clear this device's local requisition cache? Anything not yet synced to the Google Sheet will be lost. The page will then reload from the sheet.")){
+    localStorage.removeItem(LS_KEY);
+    location.reload();
+  }
+});
+
+function pushToSheet(record){
+  if(!CONFIG.GAS_WEB_APP_URL || !record) return;
+  fetch(CONFIG.GAS_WEB_APP_URL, {
+    method: "POST",
+    body: JSON.stringify({ action:"upsert_request", project: CONFIG.PROJECT_TAG, record: record })
+  }).catch(()=>{ showToast("Sync failed — change saved locally only."); });
+}
+
+// Two entry points call this — Release (negative delta, material leaves)
+// and Receive Shipment (positive delta, Owner-procured OFCI physically
+// arrives). Per the design: those are the ONLY two events that touch
+// Qty Remaining — GC request, Picking Started/Complete, Delivered,
+// Installed, and Auto Close never do. Decrements/increments locally for
+// instant UI feedback and posts the same delta to Code.gs so the live
+// "Qty Remaining" cell on the Manyara Material tab stays correct.
+// Requires an "adjust_inventory" handler in Code.gs — until that exists
+// server-side, this call is a harmless no-op and the local number
+// resets on next catalog reload. A blank Qty Remaining is treated as 0
+// so the first logged receipt initializes it.
+function adjustCatalogInventory(ofciId, qtyDelta){
+  const item = getCatalogItem(ofciId);
+  if(item){
+    const current = item.qtyRemaining === "" ? 0 : Number(item.qtyRemaining);
+    if(!isNaN(current)) item.qtyRemaining = String(current + qtyDelta);
+  }
+  if(!CONFIG.GAS_WEB_APP_URL || !ofciId) return;
+  fetch(CONFIG.GAS_WEB_APP_URL, {
+    method: "POST",
+    body: JSON.stringify({ action:"adjust_inventory", project: CONFIG.PROJECT_TAG, ofciId: ofciId, qtyDelta: qtyDelta })
+  }).catch(()=>{ /* catalog re-syncs from sheet on next load either way */ });
+}
+
+/* ---- Receive Shipment (stock intake) — warehouse only, not tied to
+   any GC request. This is the "Receiving" row in the Qty Remaining
+   summary table: material entering the warehouse from the Owner's
+   OFCI procurement, logged against the Material Master directly. ---- */
+document.getElementById("receiveStockForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const skuInput = document.getElementById("receiveSkuInput");
+  const qtyInput = document.getElementById("receiveQtyInput");
+  const val = skuInput.value.trim();
+  const item = CATALOG.find(i => (i.code + " — " + i.material) === val) ||
+               CATALOG.find(i => i.code.toLowerCase() === val.toLowerCase());
+  const qty = Number(qtyInput.value);
+  if(!item){ showToast("Select a valid OFCI ID / material from the list."); return; }
+  if(!qty || qty <= 0){ showToast("Enter a quantity received."); return; }
+  adjustCatalogInventory(item.code, qty);
+  renderAll();
+  showToast("Logged receipt — " + item.code + " +" + qty + " " + (item.unit || "") + ". Qty Remaining now " + item.qtyRemaining + ".");
+  document.getElementById("receiveStockForm").reset();
+});
+
+/* ============================================================
+   MANUAL HAND-OFF TOOLS (until Apps Script is deployed)
+   ============================================================ */
+function recordToRow(r){
+  return [r.id,r.dateSubmitted,r.ofciId,r.csiDivision,r.materialCategory,r.material,r.spec,r.unit,r.qty,r.requestedBy,r.status,r.whResponse,r.lineType].join("\t");
+}
+function copyToClipboard(text, label){
+  navigator.clipboard.writeText(text).then(()=>showToast(label + " copied — paste into the Google Sheet."))
+    .catch(()=>showToast("Copy failed — select and copy manually."));
+}
+function exportAllTSV(){
+  const header = ["Request No.","Date Submitted","OFCI ID","CSI Division","Material Category","Material","Spec","Unit","Qty Requested","Requested By (GC)","Status","Owner/Warehouse Response","Line_Type"].join("\t");
+  const rows = requests.map(recordToRow);
+  copyToClipboard([header].concat(rows).join("\n"), "All " + requests.length + " requisitions");
+}
+
+/* ============================================================
+   LOGIN / SESSION
+   Access is granted only through Code.gs's ACCOUNTS check (server-
+   side password verification — see companion Code.gs). A session
+   is a browser-tab-scoped record of who signed in and as what
+   role; it disappears when the tab/browser closes, so a shared
+   field or warehouse device always requires a fresh sign-in.
+   Role is fixed for the session — there is no free role toggle.
+   ============================================================ */
+const LS_SESSION = "manyaraAfroReggae_session";
+const loginGate = document.getElementById("loginGate");
+const loginRoleSelect = document.getElementById("loginRoleSelect");
+const loginNameInput = document.getElementById("loginName");
+const loginPasswordInput = document.getElementById("loginPassword");
+const loginError = document.getElementById("loginError");
+const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+const identityBadge = document.getElementById("identityBadge");
+const identityText = document.getElementById("identityText");
+const identityRoleChip = document.getElementById("identityRoleChip");
+const logoutBtn = document.getElementById("logoutBtn");
+
+let loginRole = "gc";
+loginRoleSelect.querySelectorAll("button").forEach(btn=>{
+  btn.addEventListener("click", ()=>{
+    loginRole = btn.getAttribute("data-role");
+    loginRoleSelect.querySelectorAll("button").forEach(b=>b.classList.toggle("active", b===btn));
+  });
+});
+
+function getSession(){
+  try{ return JSON.parse(sessionStorage.getItem(LS_SESSION)); }catch(e){ return null; }
+}
+
+function doLogin(){
+  const name = loginNameInput.value.trim();
+  const password = loginPasswordInput.value;
+  loginError.textContent = "";
+  if(!name){ loginError.textContent = "Enter your full name."; return; }
+  if(!password){ loginError.textContent = "Enter the access code."; return; }
+  if(!CONFIG.GAS_WEB_APP_URL){ loginError.textContent = "Login service isn't configured yet (GAS_WEB_APP_URL missing)."; return; }
+
+  loginSubmitBtn.disabled = true;
+  loginSubmitBtn.textContent = "Checking…";
+  fetch(CONFIG.GAS_WEB_APP_URL, {
+    method: "POST",
+    body: JSON.stringify({ action:"login", role: loginRole, name: name, password: password })
+  }).then(r=>r.json()).then(res=>{
+    loginSubmitBtn.disabled = false;
+    loginSubmitBtn.textContent = "Sign In";
+    if(res && res.ok){
+      const session = { role: res.role, partyName: res.partyName, name: name, ts: Date.now() };
+      sessionStorage.setItem(LS_SESSION, JSON.stringify(session));
+      applySession(session);
+    } else {
+      loginError.textContent = (res && res.error) || "Sign-in failed — check role, name, and access code.";
+    }
+  }).catch(()=>{
+    loginSubmitBtn.disabled = false;
+    loginSubmitBtn.textContent = "Sign In";
+    loginError.textContent = "Could not reach the login service — check your connection and try again.";
+  });
+}
+loginSubmitBtn.addEventListener("click", doLogin);
+loginPasswordInput.addEventListener("keydown", e=>{ if(e.key==="Enter") doLogin(); });
+loginNameInput.addEventListener("keydown", e=>{ if(e.key==="Enter") loginPasswordInput.focus(); });
+
+function applySession(session){
+  loginGate.style.display = "none";
+  identityBadge.style.display = "flex";
+  identityText.innerHTML = `Signed in as <b>${session.name}</b>`;
+  identityRoleChip.textContent = session.partyName;
+  // GC gets the requisition view. OR and Owner both get the approval
+  // queue (Pending only). Warehouse gets the pick/pack/release
+  // pipeline (Approved -> Delivered). No button anywhere to switch
+  // roles mid-session — sign out and back in as someone else instead.
+  let viewRole = "approval";
+  if(session.role === "gc") viewRole = "gc";
+  else if(session.role === "warehouse") viewRole = "warehouse";
+  setRole(viewRole);
+  if(session.role === "gc"){
+    requestedByInput.value = session.name;
+    requestedByInput.setAttribute("readonly","true");
+  }
+}
+
+logoutBtn.addEventListener("click", ()=>{
+  sessionStorage.removeItem(LS_SESSION);
+  location.reload();
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+const existingSession = getSession();
+if(existingSession){
+  applySession(existingSession);
+} else {
+  viewGc.style.display = "none";
+  viewApproval.style.display = "none";
+  viewWarehouse.style.display = "none";
+  loginGate.style.display = "flex";
+}
+updateSyncBanner();
+loadCatalogFromSheet();
+loadExistingRequestsFromSheets();
+</script>
+</body>
+</html>
